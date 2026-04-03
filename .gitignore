@@ -1,0 +1,77 @@
+# =========================
+# ENV & SECRETS (CRITICAL)
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# NODE MODULES
+# =========================
+node_modules/
+
+# =========================
+# BUILD FILES
+# =========================
+dist/
+build/
+.next/
+out/
+.vercel/
+
+# =========================
+# LOG FILES
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================
+# OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / EDITOR
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# CACHE FILES
+# =========================
+.cache/
+*.tsbuildinfo
+
+# =========================
+# TEST / COVERAGE
+# =========================
+coverage/
+
+# =========================
+# DATABASE / LOCAL FILES
+# =========================
+*.sqlite
+*.db
+
+# =========================
+# TEMP FILES
+# =========================
+tmp/
+temp/
+
+# =========================
+# GENAI SPECIFIC (IMPORTANT)
+# =========================
+openai-key.txt
+secrets.json
+*.pem
+*.key
+
+# =========================
+# UPLOADS (if user files stored locally)
+# =========================
+uploads/
