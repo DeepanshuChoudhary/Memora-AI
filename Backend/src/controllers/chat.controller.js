@@ -24,6 +24,25 @@ const createChat = async (req, res) => {
 
 }
 
+const getChat = async (req, res) => {
+
+    const user = req.user;
+
+    const chats = await chatModel.find({ user: user._id })
+
+    res.status(200).json({
+        message: "Chat retrieved successfully",
+        chats: chats.map(chat => ({
+            _id: chat._id,
+            title: chat.title,
+            lastActivity: chat.lastActivity,
+            user: chat.user
+        }))
+    });
+
+}
+
 module.exports = {
-    createChat
+    createChat,
+    getChat
 }

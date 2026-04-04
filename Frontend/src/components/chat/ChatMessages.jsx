@@ -66,7 +66,7 @@ const ChatMessages = ({ messages, isSending }) => {
 
                     <div className="msg-bubble typing-dots" aria-label="AI is typing">
                         <span /><span /><span />
-
+                    
                     </div>
 
                 </div>

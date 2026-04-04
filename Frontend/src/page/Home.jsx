@@ -62,13 +62,13 @@ const Home = () => {
     // Ensure at least one chat exists initially
     useEffect(() => {
 
-        axios.get("http://localhost:3000/", { withCredentials: true })
+        axios.get("http://localhost:3000/api/chat", { withCredentials: true })
             .then(response => {
-                // console.log(response.data)
+                // console.log("Home useEffect: ",response.data)
                 dispatch(setChats(response.data.chats.reverse()));
             })
 
-        const tempSocket = io("http://localhost:3000/api/chat", {
+        const tempSocket = io("http://localhost:3000", {
             withCredentials: true
         })
 
@@ -117,7 +117,7 @@ const Home = () => {
             content: trimmed
         }];
 
-        console.log("New messages:", newMessages);
+        // console.log("New messages:", newMessages);
 
         setMessages(newMessages);
         dispatch(setInput(''));
@@ -139,7 +139,7 @@ const Home = () => {
 
     const getMessages = async (chatId) => {
 
-        const response = await axios.get(`https://chatgpt-ai-gs8w.onrender.com/api/chat/messages/${chatId}`, { withCredentials: true })
+        const response = await axios.get(`http://localhost:3000/api/chat`, { withCredentials: true })
 
         console.log("Fetched messages: ", response.data.messages);
         setMessages(response.data.messages.map(m => ({
@@ -147,7 +147,7 @@ const Home = () => {
             content: m.content
         })));
 
-        // const response = await axios.get(`https://chatgpt-ai-gs8w.onrender.com/api/chat/messages/${chatId}`, { withCredentials: true })
+             // const response = await axios.get(`https://chatgpt-ai-gs8w.onrender.com/api/chat/messages/${chatId}`, { withCredentials: true })
 
         // console.log("Fetched messages:", response.data.messages);
 

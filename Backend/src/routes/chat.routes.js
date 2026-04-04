@@ -7,5 +7,8 @@ const router = express.Router();
 // POST /api/chat/
 router.post('/', authMiddleware.authUser, chatController.createChat)
 
+// GET /api/chat/
+router.get('/', authMiddleware.authUser, chatController.getChat)
+
 
 module.exports = router;

@@ -47,8 +47,8 @@ const initSocketServer = (httpServer) => {
         try {
             socket.on("ai-message", async (messagePayload) => {
 
-                console.log("This is messagePayload: ", messagePayload);
-                console.log("This is messagePayload: ", messagePayload.content);
+                // console.log("This is messagePayload: ", messagePayload);
+                // console.log("This is messagePayload: ", messagePayload.content);
 
                 // const message = await messageModel.create({
                 //     chat: messagePayload.chat,
