@@ -33,12 +33,12 @@ const Home = () => {
 
     const [messages, setMessages] = useState([
         // {
-        //   type: 'user',
-        //   content: 'Hello, how can I help you today?'
+        //     type: 'user',
+        //     content: 'Hello, how can I help you today?'
         // },
         // {
-        //   type: 'ai',
-        //   content: 'Hi there! I need assistance with my account.'
+        //     type: 'ai',
+        //     content: 'Hi there! I need assistance with my account.'
         // }
     ]);
 
@@ -77,7 +77,8 @@ const Home = () => {
             console.log("Received AI response: ", messagePayload);
 
             setMessages((prevMessage) => [...prevMessage, {
-                type: 'ai',
+                // type: 'ai',
+type: 'user',
                 content: messagePayload.content
             }])
 
@@ -117,7 +118,7 @@ const Home = () => {
             content: trimmed
         }];
 
-        // console.log("New messages:", newMessages);
+        console.log("New messages:", newMessages);
 
         setMessages(newMessages);
         dispatch(setInput(''));
