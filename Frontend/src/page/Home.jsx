@@ -78,7 +78,7 @@ const Home = () => {
 
             setMessages((prevMessage) => [...prevMessage, {
                 // type: 'ai',
-type: 'user',
+                type: 'user',
                 content: messagePayload.content
             }])
 
@@ -140,7 +140,9 @@ type: 'user',
 
     const getMessages = async (chatId) => {
 
-        const response = await axios.get(`http://localhost:3000/api/chat`, { withCredentials: true })
+        const response = await axios.get(`http://localhost:3000/api/chat/messages/${chatId}`, { 
+            withCredentials: true 
+        })
 
         console.log("Fetched messages: ", response.data.messages);
         setMessages(response.data.messages.map(m => ({
@@ -148,7 +150,7 @@ type: 'user',
             content: m.content
         })));
 
-             // const response = await axios.get(`https://chatgpt-ai-gs8w.onrender.com/api/chat/messages/${chatId}`, { withCredentials: true })
+        // const response = await axios.get(`https://chatgpt-ai-gs8w.onrender.com/api/chat/messages/${chatId}`, { withCredentials: true })
 
         // console.log("Fetched messages:", response.data.messages);
 
@@ -162,12 +164,12 @@ type: 'user',
 
     return (
         <div className="chat-layout minimal">
-            
+
             <ChatMobileBar
                 onToggleSidebar={() => setSidebarOpen(o => !o)}
                 onNewChat={handleNewChat}
             />
-            
+
             <ChatSidebar
                 chats={chats}
                 activeChatId={activeChatId}
@@ -179,7 +181,7 @@ type: 'user',
                 onNewChat={handleNewChat}
                 open={sidebarOpen}
             />
-            
+
             <main className="chat-main" role="main">
                 {messages.length === 0 && (
                     <div className="chat-welcome" aria-hidden="true">
@@ -188,7 +190,7 @@ type: 'user',
                         <p>Ask anything. Paste text, brainstorm ideas, or get quick explanations. Your chats stay in the sidebar so you can pick up where you left off.</p>
                     </div>
                 )}
-            
+
                 <ChatMessages messages={messages} isSending={isSending} />
                 {
                     activeChatId &&
@@ -199,7 +201,7 @@ type: 'user',
                         isSending={isSending}
                     />}
             </main>
-            
+
             {sidebarOpen && (
                 <button
                     className="sidebar-backdrop"
@@ -207,7 +209,7 @@ type: 'user',
                     onClick={() => setSidebarOpen(false)}
                 />
             )}
-        
+
         </div>
     );
 };
