@@ -9,7 +9,13 @@ const { Types } = require("mongoose");
 
 const initSocketServer = (httpServer) => {
 
-    const io = new Server(httpServer, {})
+    const io = new Server(httpServer, {
+        cors: {
+            origin: "http://localhost:5173",
+            allowedHeaders: [ "Content-Type", "Authorization" ],
+            credentials: true
+        }
+    })
 
     io.use(async (socket, next) => {
 

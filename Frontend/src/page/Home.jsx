@@ -49,7 +49,7 @@ const Home = () => {
         if (!title) return
 
         // const response = await axios.post("https://chatgpt-ai-gs8w.onrender.com/api/chat", {
-        const response = await axios.post("http://localhost:3000/", {
+        const response = await axios.post("http://localhost:3000/api/chat", {
             title
         }, {
             withCredentials: true
@@ -68,7 +68,7 @@ const Home = () => {
                 dispatch(setChats(response.data.chats.reverse()));
             })
 
-        const tempSocket = io("http://localhost:3000/", {
+        const tempSocket = io("http://localhost:3000/api/chat", {
             withCredentials: true
         })
 
